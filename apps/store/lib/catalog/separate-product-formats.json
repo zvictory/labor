@@ -114,7 +114,10 @@
     "copiedProfile": true
   },
   "avto-parfum-bukhoor": {},
-  "avto-parfum-imagination": {},
+  "avto-parfum-imagination": {
+    "inspiredBy": "imagination-2",
+    "copiedProfile": true
+  },
   "avto-parfum-thomas-kosmala-4": {
     "inspiredBy": "n4-apres-l-amour",
     "copiedProfile": true

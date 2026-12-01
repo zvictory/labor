@@ -9,6 +9,7 @@
 import { db } from '@/lib/db';
 import { resolveLocaleText } from '@/lib/catalog/locale';
 import { normalizeGender, toProductNote } from '@/lib/catalog/products';
+import { getSeparateFormat } from '@/lib/catalog/product-formats';
 import { describeProduct } from '@/lib/catalog/product-description';
 import { toPyramidLayer, type Gender, type NotePyramidDTO } from '@/lib/catalog/types';
 
@@ -99,6 +100,7 @@ export const loadFeedItems = async (locale: string): Promise<FeedItem[]> => {
           release_year: row.fragrance?.releaseYear ?? null,
           notes,
           perfumers: row.perfumers.map((p) => ({ slug: p.perfumer.slug, name: p.perfumer.name })),
+          separate_format: Boolean(getSeparateFormat(row.slug)),
         },
         locale,
       ),

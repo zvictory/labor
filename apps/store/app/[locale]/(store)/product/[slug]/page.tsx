@@ -104,6 +104,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   ];
   const gallery = product.images.length ? product.images : [product.image].filter(Boolean);
   const description = describeProduct(product, locale);
+  const hasNotes = Object.values(product.notes).some((layer) => layer.length > 0);
   const [tp, tpdp, tconsult, { summary: ownRating, reviews }] = await Promise.all([
     getTranslations('product'),
     getTranslations('pdp'),
@@ -176,9 +177,13 @@ export default async function ProductPage({ params, searchParams }: Props) {
               <p className="eyebrow">{product.brand}</p>
             ) : null}
             <h1 className="page-title">{product.name}</h1>
-            <p className="text-muted-foreground flex flex-wrap gap-2 font-mono text-xs uppercase">
-              {[product.concentration, tp(`gender.${product.gender}`)].filter(Boolean).join(' · ')}
-            </p>
+            {product.separate_format ? null : (
+              <p className="text-muted-foreground flex flex-wrap gap-2 font-mono text-xs uppercase">
+                {[product.concentration, tp(`gender.${product.gender}`)]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            )}
           </div>
 
           <div className="border-border space-y-4 border-y py-5">
@@ -266,22 +271,24 @@ export default async function ProductPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <div className="border-border grid min-w-0 gap-8 border-t pt-8 md:grid-cols-2 md:gap-12 md:pt-12">
-        <OlfactivePyramidView notes={product.notes} locale={locale} />
-        <div className="space-y-4">
-          {description ? (
-            <p className="body-copy text-muted-foreground font-serif">{description}</p>
-          ) : null}
-          {getProductStory(product.slug) ? (
-            <Link
-              href={`/${locale}/product/${product.slug}/story`}
-              className="text-sm font-medium underline underline-offset-4"
-            >
-              {STORY_LINK[locale]} →
-            </Link>
-          ) : null}
+      {product.separate_format && !hasNotes ? null : (
+        <div className="border-border grid min-w-0 gap-8 border-t pt-8 md:grid-cols-2 md:gap-12 md:pt-12">
+          <OlfactivePyramidView notes={product.notes} locale={locale} />
+          <div className="space-y-4">
+            {description && !product.separate_format ? (
+              <p className="body-copy text-muted-foreground font-serif">{description}</p>
+            ) : null}
+            {getProductStory(product.slug) ? (
+              <Link
+                href={`/${locale}/product/${product.slug}/story`}
+                className="text-sm font-medium underline underline-offset-4"
+              >
+                {STORY_LINK[locale]} →
+              </Link>
+            ) : null}
+          </div>
         </div>
-      </div>
+      )}
 
       <ProductRecord
         perfumers={product.perfumers}

@@ -84,4 +84,16 @@ describe('describeProduct', () => {
   it('falls back to Russian for an unknown locale, the shop’s default', () => {
     expect(describeProduct(sauvage, 'de')).toBe(describeProduct(sauvage, 'ru'));
   });
+
+  it('calls a good by its name: an antiseptic is not a fragrance for men and women', () => {
+    const good: DescribableProduct = {
+      ...sauvage,
+      name: 'Antiseptik Sofderm Blue 100 ml',
+      brand: 'Sofderm',
+      separate_format: true,
+    };
+    for (const locale of ['ru', 'en', 'uz']) {
+      expect(describeProduct(good, locale)).toBe('Antiseptik Sofderm Blue 100 ml — Sofderm.');
+    }
+  });
 });

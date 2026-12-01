@@ -156,7 +156,7 @@ const findProductIdsByName = async (q: string): Promise<number[]> => {
 
 const buildWhere = async (params: ListProductsParams): Promise<Prisma.ProductWhereInput> => {
   const where: Prisma.ProductWhereInput = { status: 'active' };
-  if (params.perfumesOnly) where.slug = { notIn: separateFormatSlugs };
+  if (params.perfumesOnly || params.gender) where.slug = { notIn: separateFormatSlugs };
   else if (params.note || params.family || params.accord || params.perfumer) {
     where.slug = { notIn: copiedProfileSlugs };
   }

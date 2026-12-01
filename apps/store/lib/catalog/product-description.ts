@@ -136,6 +136,8 @@ export interface DescribableProduct {
   readonly release_year?: number | null;
   readonly notes: NotePyramidDTO;
   readonly perfumers: readonly ProductPerfumerDTO[];
+  /** Soap, car perfume, an empty bottle: not a fragrance, and not for a gender. */
+  readonly separate_format?: boolean;
 }
 
 /**
@@ -144,6 +146,9 @@ export interface DescribableProduct {
  * nothing but a brand and a gender still gets a true sentence.
  */
 export const describeProduct = (product: DescribableProduct, locale: Locale | string): string => {
+  if (product.separate_format) {
+    return `${[product.name, product.brand].filter(Boolean).join(' — ')}.`;
+  }
   const lang = toLang(locale);
   const family = dominantFamily(product.notes);
   const adjective = family ? FAMILY[lang][family] : undefined;

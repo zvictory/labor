@@ -90,12 +90,14 @@ export const ProductCard = ({ product, locale }: { product: ProductCardDTO; loca
             {product.top_accord?.name ?? ' '}
           </p>
 
-          <StarRating
-            value={product.avg_rating}
-            label={tpdp('rating')}
-            size="sm"
-            className="pt-0.5"
-          />
+          {product.votes_count > 0 ? (
+            <StarRating
+              value={product.avg_rating}
+              label={tpdp('rating')}
+              size="sm"
+              className="pt-0.5"
+            />
+          ) : null}
 
           {/* Two cells that must never break mid-value: at 2-up on a phone the
               row folds into two clean lines instead of splitting the price. */}
