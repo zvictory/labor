@@ -21,6 +21,10 @@
 // again. The Spree manifest held 24 of those ids; ten were uploaded with none.
 // Nine more had no verified picture to put in their place and lose theirs.
 //
+// A third pass (2026-12-01) looked at the goods that are not perfumes
+// (separate-product-formats.json) and found 25 carrying the bottle of a perfume they
+// are not named after.
+//
 // `fragranticaId` is the corrected id, read off the house's own Fragrantica
 // designer page and then checked by eye against the downloaded picture. The
 // file lives in public/products/fixed/<slug>.jpg, committed, so it does not
@@ -557,4 +561,156 @@ export const WRONG_PRODUCT_IMAGES: readonly WrongProductImage[] = [
     storageKey: 'f8v6zdst6lay20bhaly40kcno43d',
     fragranticaId: null,
   }, // Fragrantica's own picture for Town & Country shows Matsukita too
+  // Labor’s own goods, checked 2026-12-01: car and home perfumes, sprays. None has a
+  // photograph of itself to put in its place.
+  {
+    slug: '20',
+    shows: 'Clive Christian 20 Iconic Masculine',
+    storageKey: 'qeh0yk9kypcd449919eyt91n9jm9',
+    fragranticaId: null,
+  },
+  {
+    slug: '50-baccarat',
+    shows: 'Baccarat Rouge 540 Extrait',
+    storageKey: 'i1m0vt9dfqk4w7i57fna6v81pf2p',
+    fragranticaId: null,
+  },
+  {
+    slug: '50-ganymede',
+    shows: 'Fragrance World Grandeur',
+    storageKey: 'khf0fl74rghfyk9v3pod3fwlajoj',
+    fragranticaId: null,
+  },
+  {
+    slug: 'aventus-50-ml',
+    shows: 'Creed Aventus for Her',
+    storageKey: 'deeu1ljkkqoagrnpc1h47cyrufua',
+    fragranticaId: null,
+  },
+  {
+    slug: 'avto-parfum-thomas-kosmala-4',
+    shows: 'Christian Provenzano Iris d’Orient',
+    storageKey: '1q8rv4wy6b13uvmluttgg0wvr47b',
+    fragranticaId: null,
+  },
+  {
+    slug: 'black-code-50-ml',
+    shows: 'Clinique Simply',
+    storageKey: '5ivtbboz0rleo5c6268dkskr87h5',
+    fragranticaId: null,
+  },
+  {
+    slug: 'boc-27674',
+    shows: 'Hugo Boss Bottled Unlimited',
+    storageKey: '8ero9xoeuvys0m15j5bdmwz6uhmy',
+    fragranticaId: null,
+  },
+  {
+    slug: 'bright-crystal-220-ml',
+    shows: 'Versace Blue Jeans',
+    storageKey: 'ilkpex0rh4mqcsl7zvqpxyk4yj2t',
+    fragranticaId: null,
+  },
+  {
+    slug: 'bulgari-aqua-220-ml',
+    shows: 'Biagiotti Due Donna',
+    storageKey: 'sp4is8addgrpdfbpds690zq8c2as',
+    fragranticaId: null,
+  },
+  {
+    slug: 'chanel-chance-220-ml',
+    shows: 'Chanel Chance Eau Tendre',
+    storageKey: 'qr37bj8ndse4pjt8zo4np88oe20a',
+    fragranticaId: null,
+  },
+  {
+    slug: 'chanel-sport-220-ml',
+    shows: 'Chanel Allure Homme Sport Eau Extrême',
+    storageKey: 'yyux1icgixxlm9jtlq8oniik2fwd',
+    fragranticaId: null,
+  },
+  {
+    slug: 'creed-aventus-220-ml',
+    shows: 'Creed Aventus for Her',
+    storageKey: 'ahxzwjv54re1xssb6sfjj4rrv6a4',
+    fragranticaId: null,
+  },
+  {
+    slug: 'elixir-des-merveilles',
+    shows: 'Yves Rocher Yria',
+    storageKey: 'ju7d1wp7h2hpdcodezw11w62etbn',
+    fragranticaId: null,
+  },
+  {
+    slug: 'ganymed-50-ml',
+    shows: 'Fragrance World Grandeur',
+    storageKey: '2kdgtjdwz0fjliyuljs0w5x0q7iy',
+    fragranticaId: null,
+  },
+  {
+    slug: 'good-girl-gone-bad-50-ml',
+    shows: 'Kilian Good Girl Gone Bad, 15th anniversary set',
+    storageKey: 'lbfak4f5wa9mbskpf1red52y5coz',
+    fragranticaId: null,
+  },
+  {
+    slug: 'kirke-220-ml',
+    shows: 'Dilís Musc Nectar',
+    storageKey: '9yv8xph0sw4omsv104nyy4sum9d5',
+    fragranticaId: null,
+  },
+  {
+    slug: 'maison-baccarat-220-ml',
+    shows: 'Baccarat Rouge 540 Extrait',
+    storageKey: '4p6rrqv7aj277hre7m0fuxxd6gk9',
+    fragranticaId: null,
+  },
+  {
+    slug: 'megamare-50-ml',
+    shows: 'Aqua Pura',
+    storageKey: '8kr5o6mkexoouvf9ddpd5v9pm61p',
+    fragranticaId: null,
+  },
+  {
+    slug: 'montabaco-50-ml',
+    shows: 'Ormonde Jayne Montabaco Rio',
+    storageKey: '124kv3d5xjeshwzkzl0c9j94nnpd',
+    fragranticaId: null,
+  },
+  {
+    slug: 'prada-candy',
+    shows: 'Estée Lauder Celadon',
+    storageKey: 'j2ulsbk17dgtxxa4695nctt8nm0d',
+    fragranticaId: null,
+  },
+  {
+    slug: 'tygar-2',
+    shows: 'Bvlgari Tygar Extrait',
+    storageKey: '4mj36qifm8sjg1ij3tnxz8z2n9es',
+    fragranticaId: null,
+  },
+  {
+    slug: 'tygar-220-ml',
+    shows: 'Bvlgari Tygar Extrait',
+    storageKey: 'ba104b2i404atvrqvc8dv18q8dk7',
+    fragranticaId: null,
+  },
+  {
+    slug: 'tygar-50-ml',
+    shows: 'Bvlgari Tygar Extrait',
+    storageKey: '4bzvfi0exevaq1js2owltr5m3mju',
+    fragranticaId: null,
+  },
+  {
+    slug: 'tzd-44196',
+    shows: 'Hugo Boss Bottled Unlimited',
+    storageKey: '5kfst4thvslct4tb6t9s4dlpte9u',
+    fragranticaId: null,
+  },
+  {
+    slug: 'uew-77664',
+    shows: 'Hugo Boss Bottled Unlimited',
+    storageKey: '23b4k21po7x9zk3lkv7l71vtb2l0',
+    fragranticaId: null,
+  },
 ];

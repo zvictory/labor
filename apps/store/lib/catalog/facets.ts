@@ -49,7 +49,8 @@ export const getFilterFacets = async (locale: string): Promise<FilterFacets> => 
     const brand = row.fragrance?.brand;
     if (brand?.active) add('brands', listing, { slug: brand.slug, name: brand.name });
     const gender = row.fragrance?.gender;
-    if (gender) add('genders', listing, { slug: gender, name: gender });
+    if (gender && !getSeparateFormat(row.slug))
+      add('genders', listing, { slug: gender, name: gender });
     if (getSeparateFormat(row.slug)?.copiedProfile) continue;
     for (const { note } of row.notes) {
       const slug = canonicalNoteSlug(note.slug);
