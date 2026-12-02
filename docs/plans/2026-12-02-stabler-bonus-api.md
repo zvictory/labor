@@ -1,4 +1,4 @@
-> Stabler'dagi `docs/api/pos-bonus.md` nusxasi (2026-12-02, `feat/pos-bonus` 300d0743). Farq bo'lsa, Stabler'dagisi to'g'ri.
+> Stabler'dagi `docs/api/pos-bonus.md` nusxasi (2026-12-02, `feat/pos-bonus` a2b672f4). Farq bo'lsa, Stabler'dagisi to'g'ri.
 
 # Bonus programme API
 
@@ -28,7 +28,7 @@ Content-Type: application/json
 
 Read endpoints also answer `GET` with query parameters.
 
-**User.** A user with the `Bonus API` role (created by patch v147) and nothing else. If the
+**User.** A user with the `Bonus API` role (created by patch v149) and nothing else. If the
 user has an Allowed Companies list, it must include the company.
 
 | Role | May call |
