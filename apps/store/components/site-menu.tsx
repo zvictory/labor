@@ -7,7 +7,8 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 // The phone header has room for four 44 px targets and the seal, so the pages
-// the desktop header lists inline sit behind one button here. A plain panel
+// sit behind one button. On desktop the same button, in the pinned category
+// row, carries the pages that row has no room for (account, contacts, …). A plain panel
 // under the header, not a drawer: nothing on the site slides in from a side.
 export function SiteMenu({
   items,
@@ -39,7 +40,7 @@ export function SiteMenu({
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((o) => !o)}
         disabled={!ready}
-        className="flex h-11 w-11 items-center justify-center 2xl:hidden"
+        className="flex h-11 w-11 items-center justify-center"
       >
         {open ? (
           <X className="h-[22px] w-[22px]" strokeWidth={1.4} />
@@ -53,12 +54,12 @@ export function SiteMenu({
           {/* A tap anywhere below the panel closes it; the header stays live. */}
           <div
             aria-hidden="true"
-            className="fixed inset-x-0 top-16 bottom-0 md:top-20 2xl:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 md:top-20 lg:top-12"
             onClick={() => setOpen(false)}
           />
           <nav
             id="site-menu"
-            className="border-border bg-background absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b md:max-h-[calc(100dvh-5rem)] 2xl:hidden"
+            className="border-border bg-background absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b md:max-h-[calc(100dvh-5rem)] lg:max-h-[calc(100dvh-8rem)]"
           >
             <ul className="container">
               {items.map((item) => (
