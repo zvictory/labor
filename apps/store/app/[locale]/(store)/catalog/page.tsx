@@ -108,6 +108,25 @@ const GENDER_COPY: Record<Lang, Record<Gender, string>> = {
   uz: { unisex: 'Uniseks', women: 'Ayollar', men: 'Erkaklar' },
 };
 
+// The sidebar's way out for a visitor who does not know what to filter by.
+const FINDER_COPY: Record<Lang, { title: string; body: string; cta: string }> = {
+  ru: {
+    title: 'Не знаете, что выбрать?',
+    body: 'Несколько вопросов — и мы подберём ароматы под ваш вкус.',
+    cta: 'Подбор аромата',
+  },
+  en: {
+    title: 'Not sure where to start?',
+    body: 'Answer a few questions and we will pick fragrances for your taste.',
+    cta: 'Find your perfume',
+  },
+  uz: {
+    title: 'Nimani tanlashni bilmayapsizmi?',
+    body: 'Bir nechta savolga javob bering — didingizga mos atirlarni tanlab beramiz.',
+    cta: 'Atir tanlash',
+  },
+};
+
 const first = (v: string | string[] | undefined): string | undefined =>
   Array.isArray(v) ? v[0] : v;
 
@@ -230,134 +249,158 @@ export default async function CatalogPage({ params, searchParams }: Props) {
     uz: { filters: 'Filtrlar', apply: 'Qo‘llash', cancel: 'Bekor qilish' },
   }[lang];
 
+  // From lg the title, sort and filters form a left column that stays in view
+  // while the shelf scrolls — `top` clears the pinned category row of the
+  // header (3rem + hairline), and the column scrolls on its own when four open
+  // filter groups are taller than the screen. `items-start` keeps the aside
+  // its own height; a stretched grid item has nowhere to stick.
   return (
-    <div className="container py-6 md:py-12">
-      <header className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="page-title">{t('title')}</h1>
-          {/* The result count is a measured value, not prose: mono and
+    <div className="container py-6 md:py-12 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-12">
+      <aside className="lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
+        <header className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="page-title">{t('title')}</h1>
+            {/* The result count is a measured value, not prose: mono and
               tabular, like every other number on the page. */}
-          <p className="text-muted-foreground font-mono text-xs leading-4 tabular-nums">
-            {t('foundCount', { count: meta.total })}
-          </p>
-        </div>
+            <p className="text-muted-foreground font-mono text-xs leading-4 tabular-nums">
+              {t('foundCount', { count: meta.total })}
+            </p>
+          </div>
 
-        {/* Sort — links (server-friendly, no client state). The group carries a
+          {/* Sort — links (server-friendly, no client state). The group carries a
             name and the active link is marked, so the pair is announced as a
             sort control rather than as two loose links. */}
-        <div role="group" aria-label={fc.sort} className="flex flex-wrap items-center gap-2">
-          {SHOWN_SORTS.map((s) => {
-            const isActive = s === sort;
-            return (
-              <Link
-                key={s}
-                href={buildHref(locale, active, { sort: s === 'new' ? null : s, page: null })}
-                aria-current={isActive ? 'true' : undefined}
-                className={`inline-flex min-h-11 items-center border px-3 py-1.5 text-xs tracking-wider uppercase transition-colors ${
-                  isActive
-                    ? 'border-brass bg-brass text-bone'
-                    : 'border-border text-ink-muted hover:border-foreground hover:text-foreground dark:text-stone-400'
-                }`}
-              >
-                {SORT_COPY[lang][s]}
-              </Link>
-            );
-          })}
-        </div>
-      </header>
+          <div role="group" aria-label={fc.sort} className="flex flex-wrap items-center gap-2">
+            {SHOWN_SORTS.map((s) => {
+              const isActive = s === sort;
+              return (
+                <Link
+                  key={s}
+                  href={buildHref(locale, active, { sort: s === 'new' ? null : s, page: null })}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`inline-flex min-h-11 items-center border px-3 py-1.5 text-xs tracking-wider uppercase transition-colors ${
+                    isActive
+                      ? 'border-brass bg-brass text-bone'
+                      : 'border-border text-ink-muted hover:border-foreground hover:text-foreground dark:text-stone-400'
+                  }`}
+                >
+                  {SORT_COPY[lang][s]}
+                </Link>
+              );
+            })}
+          </div>
+        </header>
 
-      <CatalogFilters
-        key={buildHref(locale, active, {})}
-        action={`/${locale}/catalog`}
-        groups={groups}
-        preserved={preserved}
-        clearHref={clearHref}
-        copy={{ ...panelCopy, clear: fc.clear, all: fc.all }}
-      />
-      {filterKeys.some((key) => first(sp[key])) && (
-        <div aria-label={panelCopy.filters} className="mb-5 flex flex-wrap gap-2">
-          {filterKeys.map((key) => {
-            const value = first(sp[key]);
-            if (!value) return null;
-            const group = groups.find((item) => item.name === key);
-            const label = group?.options.find((option) => option.value === value)?.label ?? value;
-            return (
-              <Link
-                key={key}
-                href={buildHref(locale, active, { [key]: null, page: null })}
-                aria-label={`${fc.clear}: ${group?.label ?? key} — ${label}`}
-                className="border-border inline-flex min-h-11 items-center gap-3 border px-3 text-xs leading-4"
-              >
-                {label} <span aria-hidden="true">×</span>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+        <CatalogFilters
+          key={buildHref(locale, active, {})}
+          action={`/${locale}/catalog`}
+          groups={groups}
+          preserved={preserved}
+          clearHref={clearHref}
+          copy={{ ...panelCopy, clear: fc.clear, all: fc.all }}
+        />
+        <Link
+          href={`/${locale}/find-your-perfume`}
+          className="border-border hover:border-foreground mb-5 hidden border p-4 transition-colors lg:block"
+        >
+          <span className="block text-sm font-medium">{FINDER_COPY[lang].title}</span>
+          <span className="text-muted-foreground mt-1 block text-xs leading-5">
+            {FINDER_COPY[lang].body}
+          </span>
+          <span className="mt-3 block text-xs tracking-wider uppercase underline underline-offset-4">
+            {FINDER_COPY[lang].cta} →
+          </span>
+        </Link>
+      </aside>
 
-      {/* Results, in blocks of twelve.
+      <div className="min-w-0">
+        {filterKeys.some((key) => first(sp[key])) && (
+          <div aria-label={panelCopy.filters} className="mb-5 flex flex-wrap gap-2">
+            {filterKeys.map((key) => {
+              const value = first(sp[key]);
+              if (!value) return null;
+              const group = groups.find((item) => item.name === key);
+              const label = group?.options.find((option) => option.value === value)?.label ?? value;
+              return (
+                <Link
+                  key={key}
+                  href={buildHref(locale, active, { [key]: null, page: null })}
+                  aria-label={`${fc.clear}: ${group?.label ?? key} — ${label}`}
+                  className="border-border inline-flex min-h-11 items-center gap-3 border px-3 text-xs leading-4"
+                >
+                  {label} <span aria-hidden="true">×</span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Results, in blocks of twelve.
           The island carries 84 testers in seven blocks of twelve with a gap
           between them; a flat run of 24 identical cards is the one thing the
           shelf never does. The rule and the mono marker put that rhythm on
           screen, and they double as a position: a customer three screens down
           can see where they are in 541. */}
-      {data.length > 0 ? (
-        <div className="flex flex-col gap-10">
-          {blocks.map((block, i) => {
-            const first = (page - 1) * PAGE_SIZE + i * BLOCK_SIZE + 1;
-            return (
-              <div key={first} className="flex flex-col gap-4">
-                <div className="border-border text-muted-foreground flex items-baseline justify-between border-t pt-3 font-mono text-xs leading-4 tracking-[0.16em] uppercase tabular-nums">
-                  <span>{tc('block', { n: pad(Math.ceil(first / BLOCK_SIZE)) })}</span>
-                  <span>
-                    {pad(first)}–{pad(first + block.length - 1)} / {meta.total}
-                  </span>
+        {data.length > 0 ? (
+          <div className="flex flex-col gap-10">
+            {blocks.map((block, i) => {
+              const first = (page - 1) * PAGE_SIZE + i * BLOCK_SIZE + 1;
+              return (
+                <div key={first} className="flex flex-col gap-4">
+                  <div className="border-border text-muted-foreground flex items-baseline justify-between border-t pt-3 font-mono text-xs leading-4 tracking-[0.16em] uppercase tabular-nums">
+                    <span>{tc('block', { n: pad(Math.ceil(first / BLOCK_SIZE)) })}</span>
+                    <span>
+                      {pad(first)}–{pad(first + block.length - 1)} / {meta.total}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
+                    {block.map((product) => (
+                      <ProductCard key={product.id} product={product} locale={locale} />
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-                  {block.map((product) => (
-                    <ProductCard key={product.id} product={product} locale={locale} />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <p className="text-ink-muted py-20 text-center text-sm dark:text-stone-400">{t('empty')}</p>
-      )}
+              );
+            })}
+          </div>
+        ) : (
+          <p className="text-ink-muted py-20 text-center text-sm dark:text-stone-400">
+            {t('empty')}
+          </p>
+        )}
 
-      {/* Pagination */}
-      {meta.totalPages > 1 && (
-        <nav className="mt-12 flex items-center justify-center gap-4">
-          {page > 1 ? (
-            <Link
-              href={buildHref(locale, active, { page: String(page - 1) })}
-              className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase hover:underline hover:underline-offset-4"
-            >
-              {t('prev')}
-            </Link>
-          ) : (
-            <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
-              {t('prev')}
+        {/* Pagination */}
+        {meta.totalPages > 1 && (
+          <nav className="mt-12 flex items-center justify-center gap-4">
+            {page > 1 ? (
+              <Link
+                href={buildHref(locale, active, { page: String(page - 1) })}
+                className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase hover:underline hover:underline-offset-4"
+              >
+                {t('prev')}
+              </Link>
+            ) : (
+              <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
+                {t('prev')}
+              </span>
+            )}
+            <span className="text-ink-muted text-xs tracking-wider uppercase dark:text-stone-400">
+              {t('pageOf', { page, total: meta.totalPages })}
             </span>
-          )}
-          <span className="text-ink-muted text-xs tracking-wider uppercase dark:text-stone-400">
-            {t('pageOf', { page, total: meta.totalPages })}
-          </span>
-          {page < meta.totalPages ? (
-            <Link
-              href={buildHref(locale, active, { page: String(page + 1) })}
-              className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase hover:underline hover:underline-offset-4"
-            >
-              {t('next')}
-            </Link>
-          ) : (
-            <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
-              {t('next')}
-            </span>
-          )}
-        </nav>
-      )}
+            {page < meta.totalPages ? (
+              <Link
+                href={buildHref(locale, active, { page: String(page + 1) })}
+                className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase hover:underline hover:underline-offset-4"
+              >
+                {t('next')}
+              </Link>
+            ) : (
+              <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
+                {t('next')}
+              </span>
+            )}
+          </nav>
+        )}
+      </div>
     </div>
   );
 }

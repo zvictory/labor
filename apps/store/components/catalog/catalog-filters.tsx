@@ -47,7 +47,7 @@ export function CatalogFilters({ action, groups, preserved, clearHref, copy }: P
           {preserved.map(([name, value], index) => (
             <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
           ))}
-          <div className="grid gap-3 lg:grid-cols-4">
+          <div className="grid gap-3">
             {groups.map(({ name, label, value, options, moreHref, moreLabel }) => (
               <details key={name} className="border-border border p-3">
                 <summary className="min-h-6 cursor-pointer text-sm font-medium">{label}</summary>

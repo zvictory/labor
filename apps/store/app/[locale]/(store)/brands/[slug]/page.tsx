@@ -65,9 +65,12 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
     t('productCount', { count: meta.total }),
   ].filter(Boolean);
 
+  // Same frame as the catalogue: from lg the house's card is a left column
+  // that stays in view while its shelf scrolls (see catalog/page.tsx for the
+  // offsets), and scrolls on its own when the description is long.
   return (
-    <div className="container space-y-12 py-12 md:py-16">
-      <header className="space-y-6">
+    <div className="container space-y-12 py-12 md:py-16 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-10 lg:space-y-0 xl:grid-cols-[16rem_minmax(0,1fr)] xl:gap-12">
+      <header className="space-y-6 lg:sticky lg:top-[4.5rem] lg:max-h-[calc(100dvh-5.5rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
         <Link
           href={`/${locale}/brands`}
           className="text-muted-foreground hover:text-foreground text-label font-mono tracking-[0.16em] uppercase"
@@ -75,8 +78,8 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
           ← {t('backToBrands')}
         </Link>
 
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="flex items-center gap-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between lg:flex-col lg:items-start">
+          <div className="flex items-center gap-6 lg:flex-col lg:items-start">
             {(brand.image || brand.slug === 'labor') && (
               <div className="border-border relative hidden h-24 w-24 shrink-0 overflow-hidden border sm:block">
                 {brand.slug === 'labor' ? (
@@ -102,7 +105,7 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
 
           <Link
             href={`/${locale}/catalog?brand=${encodeURIComponent(brand.slug)}`}
-            className="border-border hover:border-foreground text-label self-start border px-4 py-2 font-mono tracking-[0.12em] uppercase md:self-auto"
+            className="border-border hover:border-foreground text-label self-start border px-4 py-2 font-mono tracking-[0.12em] uppercase md:self-auto lg:self-start"
           >
             {t('filterInCatalog')} →
           </Link>
@@ -113,42 +116,51 @@ export default async function BrandDetailPage({ params, searchParams }: Props) {
         )}
       </header>
 
-      <section className="border-border space-y-6 border-t pt-8">
-        <h2 className="text-label font-mono tracking-[0.16em] uppercase">{t('detailProducts')}</h2>
-        <TaxonomyProductGrid products={data} locale={locale} emptyLabel={t('emptyProducts')} />
-      </section>
+      <div className="min-w-0 space-y-12">
+        <section className="border-border space-y-6 border-t pt-8 lg:border-t-0 lg:pt-0">
+          <h2 className="text-label font-mono tracking-[0.16em] uppercase">
+            {t('detailProducts')}
+          </h2>
+          <TaxonomyProductGrid
+            products={data}
+            locale={locale}
+            emptyLabel={t('emptyProducts')}
+            columns="md:grid-cols-4 lg:grid-cols-3"
+          />
+        </section>
 
-      {meta.totalPages > 1 && (
-        <nav className="flex items-center justify-center gap-4">
-          {page > 1 ? (
-            <Link
-              href={pageHref(page - 1)}
-              className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase"
-            >
-              {tc('prev')}
-            </Link>
-          ) : (
-            <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
-              {tc('prev')}
+        {meta.totalPages > 1 && (
+          <nav className="flex items-center justify-center gap-4">
+            {page > 1 ? (
+              <Link
+                href={pageHref(page - 1)}
+                className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase"
+              >
+                {tc('prev')}
+              </Link>
+            ) : (
+              <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
+                {tc('prev')}
+              </span>
+            )}
+            <span className="text-ink-muted text-xs tracking-wider uppercase dark:text-stone-400">
+              {tc('pageOf', { page, total: meta.totalPages })}
             </span>
-          )}
-          <span className="text-ink-muted text-xs tracking-wider uppercase dark:text-stone-400">
-            {tc('pageOf', { page, total: meta.totalPages })}
-          </span>
-          {page < meta.totalPages ? (
-            <Link
-              href={pageHref(page + 1)}
-              className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase"
-            >
-              {tc('next')}
-            </Link>
-          ) : (
-            <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
-              {tc('next')}
-            </span>
-          )}
-        </nav>
-      )}
+            {page < meta.totalPages ? (
+              <Link
+                href={pageHref(page + 1)}
+                className="border-border hover:border-foreground border px-4 py-2 text-xs tracking-wider uppercase"
+              >
+                {tc('next')}
+              </Link>
+            ) : (
+              <span className="border-border/50 text-ink-muted/50 border px-4 py-2 text-xs tracking-wider uppercase">
+                {tc('next')}
+              </span>
+            )}
+          </nav>
+        )}
+      </div>
     </div>
   );
 }
